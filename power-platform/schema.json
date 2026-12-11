@@ -1,0 +1,94 @@
+{
+  "status": "illustrative",
+  "entities": {
+    "Review Assignments": [
+      "ReviewKey",
+      "OrganizationKey",
+      "EmployeeKey",
+      "ManagerKey",
+      "TemplateKey",
+      "PeriodKey"
+    ],
+    "KPI Definitions": [
+      "KPIKey",
+      "TemplateKey",
+      "Label",
+      "WeightPercent"
+    ],
+    "Measurement Rules": [
+      "RuleKey",
+      "KPIKey",
+      "Version",
+      "Method",
+      "Target",
+      "Direction",
+      "ApprovalStatus"
+    ],
+    "Employee Contributions": [
+      "ContributionKey",
+      "ReviewKey",
+      "EmployeeKey",
+      "Achievements",
+      "EvidenceRef"
+    ],
+    "Manager Assessments": [
+      "AssessmentKey",
+      "ReviewKey",
+      "KPIKey",
+      "RuleVersion",
+      "Actual",
+      "ValidatedRating"
+    ],
+    "Review Control": [
+      "ReviewKey",
+      "Stage",
+      "Version",
+      "CurrentActorKey",
+      "DueAt"
+    ],
+    "Transition Requests": [
+      "RequestKey",
+      "ReviewKey",
+      "Action",
+      "ExpectedVersion"
+    ],
+    "Approval History": [
+      "EventKey",
+      "ReviewKey",
+      "ActorKey",
+      "FromStage",
+      "ToStage",
+      "OccurredAt"
+    ],
+    "Notification Outbox": [
+      "MessageKey",
+      "EventKey",
+      "RecipientKey",
+      "TemplateVersion",
+      "Status"
+    ],
+    "Performance Observations": [
+      "ObservationKey",
+      "OrganizationKey",
+      "EmployeeKey",
+      "KPIKey",
+      "PeriodKey",
+      "RuleVersion",
+      "SourceKey",
+      "ValidationStatus"
+    ],
+    "Finalized Snapshots": [
+      "SnapshotKey",
+      "ReviewKey",
+      "Version",
+      "StorageRef"
+    ],
+    "Executive Decisions": [
+      "DecisionKey",
+      "SnapshotKey",
+      "ActorKey",
+      "Decision",
+      "Comments"
+    ]
+  }
+}

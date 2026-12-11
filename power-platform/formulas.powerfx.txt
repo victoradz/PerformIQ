@@ -1,0 +1,9 @@
+// Illustrative formula fragments, adapt field names to approved sandbox schema.
+// Calculation: absent or invalid evidence is Blank(), not zero.
+If(IsBlank(Value(txtNumerator.Text)) || IsBlank(Value(txtDenominator.Text)) || Value(txtDenominator.Text) <= 0, Blank(), Value(txtNumerator.Text) / Value(txtDenominator.Text) * 100)
+
+// UI query only. Backend must enforce assignment and organization access separately.
+LookUp('Review Assignments', ReviewKey = varReviewKey && EmployeeKey = varEmployeeKey)
+
+// Display weighted score only once every required KPI has a validated rating.
+If(CountRows(Filter(colAssessments, Validated = true)) = CountRows(colRequiredKPIs), Sum(colAssessments, ValidatedRating * WeightPercent / 100), Blank())

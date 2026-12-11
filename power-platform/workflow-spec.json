@@ -1,0 +1,62 @@
+{
+  "status": "planned-not-deployed",
+  "flows": [
+    {
+      "name": "ReviewInitiation",
+      "trigger": "authorized HR request",
+      "actions": [
+        "validate assignment",
+        "create review and permissions",
+        "enqueue initial notices"
+      ]
+    },
+    {
+      "name": "TransitionEngine",
+      "trigger": "authorized request",
+      "actions": [
+        "validate actor and version",
+        "validate completion",
+        "apply transition",
+        "write audit",
+        "enqueue notices"
+      ]
+    },
+    {
+      "name": "NotificationDispatcher",
+      "trigger": "pending outbox",
+      "actions": [
+        "resolve approved recipient and template",
+        "send secure link",
+        "record result"
+      ]
+    },
+    {
+      "name": "ReminderEscalation",
+      "trigger": "scheduled",
+      "actions": [
+        "find due tasks",
+        "apply approved deadline policy",
+        "deduplicate notices"
+      ]
+    },
+    {
+      "name": "Finalization",
+      "trigger": "authorized HR finalization",
+      "actions": [
+        "validate acknowledgment",
+        "preserve snapshot",
+        "restrict edits",
+        "enqueue executive task"
+      ]
+    },
+    {
+      "name": "HealthMonitoring",
+      "trigger": "scheduled",
+      "actions": [
+        "detect failed requests",
+        "reconcile outbox",
+        "alert without confidential details"
+      ]
+    }
+  ]
+}

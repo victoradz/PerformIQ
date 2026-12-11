@@ -1,0 +1,14 @@
+'use strict';
+const d=window.sampleData,E=window.PerformIQ,$=id=>document.getElementById(id);
+for(const period of d.periods){const o=document.createElement('option');o.value=period;o.textContent=period;$('period').append(o);}
+$('period').value=d.periods.at(-1);
+const scopes={Employee:['My performance','View your own released outcomes and development priorities.'],Manager:['Team performance','Review assigned contributions, measurements and recommendations.'],HR:['Review governance','Coordinate review stages and quality assurance.'],Executive:['Management insights','View authorized finalized outcomes and separate decision records.']};
+function render(){const persona=$('persona').value,period=$('period').value,r=E.report(d.rules,d.observations,period),achieved=r.filter(x=>x.achieved===true).length;
+ $('heading').textContent=scopes[persona][0];$('description').textContent=scopes[persona][1];
+ $('summary').replaceChildren();for(const [label,value] of [['Measured KPIs',r.filter(x=>x.status==='measured').length],['Targets achieved',achieved],['Needs attention',r.filter(x=>x.achieved===false).length]]){const el=document.createElement('div'),s=document.createElement('strong'),t=document.createElement('span');s.textContent=value;t.textContent=label;el.append(s,t);$('summary').append(el);}
+ $('metrics').replaceChildren();r.forEach((row,i)=>{const rule=d.rules[i],el=document.createElement('div');el.className='metric';const name=document.createElement('div'),b=document.createElement('b'),small=document.createElement('small');b.textContent=rule.label;small.textContent='Target: '+(rule.direction==='high'?'≥ ':'≤ ')+rule.target+rule.unit;name.append(b,small);const actual=document.createElement('div');actual.textContent=row.actual===null?'Pending':Number(row.actual.toFixed(2))+rule.unit;const status=document.createElement('div');status.className=row.achieved?'ok':'review';status.textContent=row.achieved===null?'Awaiting review':row.achieved?'Target achieved':'Support opportunity';el.append(name,actual,status);$('metrics').append(el);});
+ $('lifecycle').replaceChildren();for(const stage of ['HR initiates','Employee contributes','Manager assesses','HR verifies','Discussion','Acknowledgment','Finalization','Executive decision']){const e=document.createElement('span');e.textContent=stage;$('lifecycle').append(e);}
+ $('scope').textContent='Persona preview: '+persona+' — illustrative permissions; no authenticated access control in this browser demo.';
+ $('feedback').textContent=achieved===r.length?'All sample targets achieved for this period. Recognize the progress and sustain performance.':'Review unmet targets with the employee and agree appropriate support. Missing evidence is not a failed goal.';
+}
+$('persona').addEventListener('change',render);$('period').addEventListener('change',render);render();

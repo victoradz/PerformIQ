@@ -1,0 +1,4 @@
+# Verification
+Run `node --test tests/*.test.cjs`. The suite covers measurement boundaries, missing data, invalid percentages, unapproved rules, weighted scores, stale versions, role and company restrictions, self-approval, finalized stage protections and reporting isolation. This does not prove production identity enforcement or distributed transaction safety. The demo is read-only and does not persist data. GitHub Actions is configured but not run in a remote repository. Power Platform snippets are illustrative and not runtime tested.
+
+Local result, 11 December 2026: **22 tests passed, 0 failed**. Source files also passed Node syntax checks. A targeted scan found no known employer names, personnel names, industry terms, GUIDs or email addresses. This is not a comprehensive legal or security audit. Browser rendering and live Power Platform behavior were not verified.

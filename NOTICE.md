@@ -1,0 +1,2 @@
+# Publication and rights notice
+This reference edition is supplied for portfolio review. No additional permission to commercially distribute or reuse the code is granted by this notice. Public GitHub repositories remain viewable, cloneable and forkable under GitHub's terms. Confirm rights and any necessary employer approval before publication. No affiliation with an existing product of the same working name is claimed. No third-party services or trademarks are licensed by this project.

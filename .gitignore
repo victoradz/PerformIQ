@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.log
+*.pfx
+*.pem
+*.msapp
+*.zip
+private/
+exports/
+.DS_Store
